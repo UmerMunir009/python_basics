@@ -1,0 +1,74 @@
+🔹🔹🔹DICTIONARY is a built-in data structure that stores data in key–value pairs.
+student = {
+    "name": "Ali",
+    "age": 22,
+    "grade": "A"
+}
+
+is--> IDENTITY Opeartor
+in--> MEMBERSHIP Operator
+
+
+🔹🔹🔹ENUM
+from enum import Enum
+class Color(Enum):
+    RED = 1
+    GREEN = 2
+    BLUE = 3
+
+print(Color.RED)        # Color.RED
+print(Color.RED.value)  # 1
+print(Color.RED.name)   # 'RED'
+
+
+class Status(Enum):
+    SUCCESS = 1
+    ERROR = 2
+
+status=1
+
+if status == Status.SUCCESS.value:
+    print("SUCCESS")
+
+
+
+🔹🔹🔹 Closure
+A closure happens when a nested function remembers and carries data from the enclosing scope, even after the outer function has finished executing.
+def counter():
+    count = 0
+    def increment():
+        nonlocal count
+        count += 1
+        return count
+    return increment
+
+c = counter()
+print(c())  # 1
+print(c())  # 2
+print(c())  # 3
+
+
+🔹🔹🔹 Lambda functions
+lambda function is a small, anonymous function defined without using def.
+It’s mainly used when you need a quick, short function — usually for one-line operations.
+
+square = lambda x: x * x
+print(square(5))   # 25
+
+
+nums = [1, 2, 3, 4]
+squared = list(map(lambda x: x*x, nums))
+print(squared)   # [1, 4, 9, 16]
+
+
+nums = [1, 2, 3, 4, 5]
+evens = list(filter(lambda x: x % 2 == 0, nums))
+print(evens)  # [2, 4]
+
+
+🔹CLOSURE USING LAMBDA:
+def make_multiplier(n):
+    return lambda x: x * n
+
+double = make_multiplier(2)
+print(double(5))   # 10
