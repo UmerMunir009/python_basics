@@ -72,3 +72,63 @@ def make_multiplier(n):
 
 double = make_multiplier(2)
 print(double(5))   # 10
+
+🔹🔹🔹Decorators
+A decorator is typically a function that:
+takes another function as an argument
+defines a wrapper function
+returns that wrapper
+
+def my_decorator(func):
+    def wrapper():
+        print("Before function call")
+        func()
+        print("After function call")
+    return wrapper
+
+@my_decorator
+def greet():
+    print("Hello!")
+
+greet()
+
+
+🔹🔹🔹Polymorphism
+Polymorphism with Functions / Methods
+Different objects can have methods with the same name, but different behavior.
+
+class Cat:
+    def speak(self):
+        return "Meow"
+
+class Dog:
+    def speak(self):
+        return "Woof"
+
+animals = [Cat(), Dog()]
+
+for a in animals:
+    print(a.speak())
+
+
+
+
+🔹🔹🔹Operator Overloading
+Operator Overloading in Python allows you to define how operators (+, -, *, ==, etc.) behave for your own custom classes.
+Python internally maps operators to special methods (also called dunder methods like __add__, __sub__, etc.).
+
+class Person:
+    def __init__(self, age):
+        self.age = age
+
+    def __eq__(self, other):
+        return self.age == other.age
+
+p1 = Person(20)
+p2 = Person(30)
+p3 = Person(20)
+
+print(p1 == p2)   # False
+print(p1 == p3)   # True
+
+
